@@ -1,0 +1,42 @@
+﻿@model Iprogs.Matesup.ExchangeProviderAPI.Models.ExternalLoginConfirmationViewModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewBag.Title = "Sign Up";
+}
+
+<h4 class="text-center">Associate your @ViewBag.LoginProvider account.</h4>
+
+@using (Html.BeginForm("ExternalLoginConfirmation", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    <hr />
+    @Html.ValidationSummary("", new { @class = "text-danger" })
+    <p class="text-info">
+        You've successfully authenticated with <strong>@ViewBag.LoginProvider</strong>.
+        Please enter a user name for this site below and click the Sign Up button to finish
+        logging in.
+    </p>
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text">
+                <i class="material-icons">mail</i>
+            </span>
+        </div>
+        <input type="email" class="form-control" name="Email" id="Email" placeholder="Email..." value="@Model.Email">
+    </div>
+    <div class="form-group">
+        <div class="col-12 text-center">
+            <input type="submit" class="btn btn-primary" value="Sign Up" />
+        </div>
+    </div>
+
+    <div class="container row">
+        <div class="col-12 text-center">
+            @Html.ActionLink("Back to Login", "Login")
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

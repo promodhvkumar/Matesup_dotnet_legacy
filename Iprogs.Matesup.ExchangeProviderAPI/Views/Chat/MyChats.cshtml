@@ -1,0 +1,150 @@
+﻿
+@{
+    ViewBag.Title = "My Chats";
+}
+
+<div class="row" ng-controller="MyChatsController" ng-init="Initialize();">
+    <div class="col-12">
+        <h2 class="text-center">My Chats</h2>
+    </div>
+    <div class="rounded m-1">
+        <span class="btn btn-round btn-sm"
+              ng-class="showallchats ? 'btn-primary' : 'btn-outline-primary'"
+              ng-click="ShowAllChatsBox();">
+            <span class="fa fa-comments"></span>  All Chats
+        </span>
+        <span class="btn btn-round btn-sm"
+              ng-class="showchatwindow ? 'btn-primary': 'btn-outline-primary'"
+              ng-click="ShowChatWindowBox();">
+            <span class="fa fa-group"></span>  Chat Window
+        </span>
+    </div>
+    <div class="col-12 p-1" ng-show="showallchats">
+        <div class="border rounded border-light p-1 user-list" style="min-height: 50vh;">
+            <div class="form-group bmd-form-group">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <i class="fa fa-search"></i>
+                        </span>
+                    </div>
+                    <input type="text" class="form-control"
+                           placeholder="Search My Chats" autocomplete="false"
+                           ng-model="searchTermMyChats" ng-change="GetMyChatsList(true);">
+                </div>
+            </div>
+            <div ng-repeat="chat in MyChatsList" class="p-2 border-bottom border-top rounded user-list-hover"
+                 ng-click="OpenChat(chat.ChatRoomId);" ng-class="SelectedChatId === chat.ChatRoomId ? 'bg-light' : ''">
+                <span>{{chat.RoomName}}</span>
+                <label><span class="badge badge-info" ng-hide="chat.NewMessageCount == 0">{{chat.NewMessageCount}}</span></label>
+                <label class="text-primary float-right" title="Go to Chat">&nbsp;<span class="fa fa-arrow-right"></span></label>
+            </div>
+            <div>
+                <p class="text-center">
+                    <button class="btn btn-link btn-primary btn-sm text-center" ng-click="LoadMoreChatsList();" ng-hide="MyChatsList.length < MyChatsListPaging">
+                        Load More Chats...
+                    </button>
+                    <button class="btn btn-link btn-primary btn-sm text-center" ng-show="MyChatsList.length < MyChatsListPaging && MyChatsList.length !== 0">
+                        No more Chats...
+                    </button>
+                    <button class="btn btn-link btn-primary btn-sm text-center" ng-show="MyChatsList.length === 0">
+                        No Chats Found...
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-1" style="min-height: 75vh; height:80%;" ng-show="SelectedChatId !== 0 && showchatwindow">
+        <div class="border rounded m-1 border-dark p-1" style="min-height: 175px;">
+            <div class="text-center font-weight-bold p-1">
+                Conversation with {{SelectedChat.RoomName}}
+            </div>
+            <div class="row m-1" ng-hide="SelectedChat.IsBlocked || SelectedChat.YouBlocked">
+                <div class="col-md-10 col-sm-12">
+                    <div summernote config="messagBoxOptions" ng-model="NewMessage"></div>
+                </div>
+                <div class="col-md-2 col-sm-12 text-center p-1">
+                    <button class="btn btn-primary btn-round btn-sm" ng-click="SendNewMessage();">
+                        <span class="fa fa-send"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="row m-1" ng-show="SelectedChat.IsBlocked || SelectedChat.YouBlocked">
+                <div class="col-12 text-center">
+                    <p ng-show="SelectedChat.IsBlocked">
+                        You cannot send messages to this User!
+                    </p>
+                    <p ng-show="SelectedChat.YouBlocked">
+                        You blocked this conversation!
+                    </p>
+                </div>
+            </div>
+            <div class="row m-1">
+                <div class="col-12 text-center">
+                    <button class="btn btn-primary btn-sm"
+                            ng-click="BlockChat(SelectedChatId);"
+                            ng-hide="SelectedChat.YouBlocked || SelectedChat.IsBlocked">
+                        Block
+                    </button>
+                </div>
+                <div class="col-12 text-center">
+                    <button class="btn btn-primary btn-sm"
+                            ng-click="UnBlockChat(SelectedChatId);"
+                            ng-show="SelectedChat.YouBlocked">
+                        UnBlock
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="border rounded m-1 border-light p-1" style="height: auto; min-height: 70vh;">
+            <div class="pre-scrollable" style="min-height: 69vh;">
+                <div infinite-scroll="LoadMoreMessages()" infinite-scroll-distance="0"
+                     infinite-scroll-disabled='IsLoadingMore' infinite-scroll-use-document-bottom="false">
+                    <div class="row m-1" ng-repeat="message in ChatRoomMessagesList">
+
+                        <div class="col-md-12 col-sm-12 border rounded">
+                            <div ng-if="message.UserId !== CurrentUser.UserId" class="row rounded-top border-bottom bg-too-light pl-1">
+                                <a href="javaScript: void(0);" class="btn-link btn-primary" ng-click="GetUserDetails(message.UserProfileMaster.UserId);">
+                                    {{message.UserProfileMaster.NickName}}
+                                    <span class="fa fa-caret-right"></span>
+                                </a>
+                            </div>
+                            <div class="row rounded-top border-bottom bg-too-light text-secondary font-weight-bolder" ng-if="message.UserId === CurrentUser.UserId">
+                                <div class="col-12">
+                                    <div class="pull-right">
+                                        <span class="fa fa-caret-left"></span>Me
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-bind-html="message.Message | trustHtmlContent" class="chat-message overflow-auto pl-1 pr-1 pt-1 pb-1"></div>
+                            <label class="float-right">{{ConvertDateTime(message.SentOn)}}</label>
+                        </div>
+                    </div>
+                    <div class="row m-1">
+                        <div class="col-12 p-1">
+                            <p class="text-center" ng-hide="FullyScrolled">
+                                <a href="javaScript:void(0);" ng-click="LoadMoreMessages()" class="btn btn-link btn-primary">Load More...</a>
+                            </p>
+                            <p class="text-center" ng-show="FullyScrolled">
+                                <a href="javaScript:void(0);" class="btn btn-link btn-primary">No more messages.</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-1" style="min-height: 75vh; height:80%;" ng-show="SelectedChatId === 0 && showchatwindow">
+        <div class="border rounded border-dark m-1 p-1 text-primary text-center">
+            Select a Conversation to see Messages!!!
+            <br />
+            Or search for new Users!!!
+        </div>
+    </div>
+    <div class="col-12 p-1" style="min-height: 75vh; height:80%;" ng-show="(SelectedChatId === -1 || SelectedChatId === null || SelectedChatId === '') && showchatwindow">
+        Error Loading your Conversation... Try again Later...
+    </div>
+    <div class="col-md-1 col-sm-12 p-1">
+
+    </div>
+</div>

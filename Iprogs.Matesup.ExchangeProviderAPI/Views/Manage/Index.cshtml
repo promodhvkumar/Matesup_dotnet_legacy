@@ -1,0 +1,218 @@
+﻿@model Iprogs.Matesup.ExchangeProviderAPI.Models.IndexViewModel
+@{
+    ViewBag.Title = "Manage";
+}
+
+<div class="row" ng-controller="LockerController" ng-init="Initialize();">
+    <div class="col-md-6 ml-auto mr-auto">
+        <div class="profile">
+            <div class="avatar">
+                <img src="{{ProfilePicURL}}" alt="Circle Image" class="img-raised rounded-circle img-fluid">
+            </div>
+            <div class="name">
+                <h3 class="title"></h3>
+                <a href="javaScript:void(0);" ng-click="ChangeProfilePic();"><span class="fa fa-edit"></span> Change Profile Pic</a>
+                <form enctype="multipart/form-data">
+                    <input type="file" id="ProfilePic" name="ProfilePic" class="form-control" accept=".jpg, .jpeg, .png, .gif"
+                           style="display: none;" onchange="angular.element(this).scope().UploadProfilePic()" />
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 text-center">
+        <h2 class="text-center">My Locker</h2>
+    </div>
+    <div class="col-12"></div>
+    <div class="col-md-4 col-sm-12">
+        <div class="form-group bmd-form-group">
+            <label for="FirstName" class="bmd-label-floating">First Name</label>
+            <input type="text" class="form-control" id="FirstName" ng-model="User.FirstName">
+            <span class="bmd-help">Your First Name</span>
+        </div>
+        <div class="form-group bmd-form-group">
+            <label for="LastName" class="bmd-label-floating">Last Name</label>
+            <input type="text" class="form-control" id="LastName" ng-model="User.LastName">
+            <span class="bmd-help">Your Last Name</span>
+        </div>
+        <div class="form-group bmd-form-group">
+            <label for="NickName" class="bmd-label-floating">Display Name</label>
+            <input type="text" class="form-control" id="NickName" ng-model="User.NickName">
+            <span class="bmd-help">Your Display Name</span>
+        </div>
+        <div class="form-group">
+            <div class="form-group bmd-form-group is-filled">
+                <label class="label-control bmd-label-static font-weight-bold">Date of Birth</label>
+                <input id="DOB" type="text" class="form-control datetimepicker" ng-model="User.DOB" readonly="readonly">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-check-label font-weight-bold">Gender</label>
+            <div class="form-check">
+                <label class="form-check-label text-male">
+                    <input class="form-check-input" type="radio" name="Gender" id="Gender" value="1" ng-model="User.Gender">
+                    <label class="text-male fa fa-mars"></label> Male
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label text-female">
+                    <input class="form-check-input" type="radio" name="Gender" id="Gender" value="2" ng-model="User.Gender">
+                    <label class="text-female fa fa-venus"></label> Female
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label text-trans">
+                    <input class="form-check-input" type="radio" name="Gender" id="Gender" value="3" ng-model="User.Gender">
+                    <label class="text-trans fa fa-transgender"></label> Trans
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label text-info">
+                    <input class="form-check-input" type="radio" name="Gender" id="Gender" value="4" ng-model="User.Gender">
+                    <label class="text-info fa fa-genderless"></label> Don't Mention
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <div class="form-group">
+            <label class="form-check-label font-weight-bold">
+                Country
+                <span class="text-primary flag-icon flag-icon-{{(SelectedCountry.CountryCode).toLowerCase()}}" title="{{SelectedCountry.Name}}"></span>
+            </label>
+            <select class="form-control" ng-model="SelectedCountry" ng-change="GetLookupState(SelectedCountry.ID);"
+                    ng-options="country.Name for country in LookupCountry track by country.ID"></select>
+        </div>
+        <div class="form-group">
+            <label class="form-check-label font-weight-bold">State</label>
+            <select class="form-control" ng-model="SelectedState" ng-change="GetLookupCity(SelectedState.ID);"
+                    ng-options="state.Name for state in LookupState track by state.ID"
+                    ng-disabled="!(SelectedCountry.ID > 0)"></select>
+        </div>
+        <div class="form-group">
+            <label class="form-check-label font-weight-bold">City</label>
+            <select class="form-control" id="City" ng-model="SelectedCity"
+                    ng-options="city.Name for city in LookupCity track by city.ID"
+                    ng-disabled="!(SelectedState.ID > 0)"></select>
+        </div>
+        <div class="form-group bmd-form-group">
+            <label for="Description" class="bmd-label-floating">About You</label>
+            <input type="text" class="form-control" id="Description" ng-model="User.Description">
+            <span class="bmd-help">Describe yourself!</span>
+        </div>
+        @*<div class="form-group">
+            <label class="form-check-label  font-weight-bold">Interested In</label>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" type="checkbox" name="Men" id="Men" ng-model="InterestedInMen"> Men
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" type="checkbox" name="Men" id="Women" ng-model="InterestedInWomen"> Women
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>*@
+        <p class="text-success">@ViewBag.StatusMessage</p>
+        <div class="form-group">
+            <div class="col-12 text-center">
+                <input type="button" value="Save" class="btn btn-primary" ng-click="SaveProfileDetails();" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <hr />
+        <h4 class="font-weight-bolder">My account settings</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt class="font-weight-bolder">Password:</dt>
+            <dd>
+                @if (Model.HasPassword)
+                {
+                    @Html.ActionLink("Change your password", "ChangePassword")
+                }
+                else
+                {
+                    @Html.ActionLink("Create", "SetPassword")
+                }
+            </dd>
+            @*<dt class="font-weight-bolder">External Logins:</dt>
+            <dd>
+                @Html.ActionLink("Manage", "ManageLogins")
+            </dd>*@
+            @*
+                Phone Numbers can used as a second factor of verification in a two-factor authentication system.
+
+                 See <a href="https://go.microsoft.com/fwlink/?LinkId=403804">this article</a>
+                    for details on setting up this ASP.NET application to support two-factor authentication using SMS.
+
+                 Uncomment the following block after you have set up two-factor authentication
+            *@
+            @*
+                <dt>Phone Number:</dt>
+                <dd>
+                    @(Model.PhoneNumber ?? "None")
+                    @if (Model.PhoneNumber != null)
+                    {
+                        <br />
+                        <text>[&nbsp;&nbsp;@Html.ActionLink("Change", "AddPhoneNumber")&nbsp;&nbsp;]</text>
+                        using (Html.BeginForm("RemovePhoneNumber", "Manage", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <text>[<input type="submit" value="Remove" class="btn-link" />]</text>
+                        }
+                    }
+                    else
+                    {
+                        <text>[&nbsp;&nbsp;@Html.ActionLink("Add", "AddPhoneNumber")
+                    }
+                </dd>
+            *@
+            @*<dt>Two-Factor Authentication:</dt>
+                <dd>
+                    <p>
+                        There are no two-factor authentication providers configured. See <a href="https://go.microsoft.com/fwlink/?LinkId=403804">this article</a>
+                        for details on setting up this ASP.NET application to support two-factor authentication.
+                    </p>
+                    @if (Model.TwoFactor)
+                        {
+                            using (Html.BeginForm("DisableTwoFactorAuthentication", "Manage", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <text>Enabled
+                                <input type="submit" value="Disable" class="btn btn-link" />
+                                </text>
+                            }
+                        }
+                        else
+                        {
+                            using (Html.BeginForm("EnableTwoFactorAuthentication", "Manage", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <text>Disabled
+                                <input type="submit" value="Enable" class="btn btn-link" />
+                                </text>
+                            }
+                        }
+                </dd>*@
+        </dl>
+        <hr />
+    </div>
+</div>

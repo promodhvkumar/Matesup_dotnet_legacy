@@ -1,0 +1,163 @@
+﻿.login-footer {
+    display: block;
+    position: absolute !important;
+    bottom: 0px !important;
+    right: 0px !important;
+}
+
+.note-image-input {
+    opacity: 1 !important;
+    position: static !important;
+}
+
+.note-modal-footer {
+    height: 60px !important;
+}
+
+#loading {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    position: fixed;
+    display: block;
+    opacity: 0.9;
+    background-color: #000;
+    z-index: 1500;
+    text-align: center;
+}
+
+#loading-image {
+    position: absolute;
+    top: 30%;
+    left: 45%;
+    z-index: 1600;
+    height: 125px;
+    width: 150px;
+}
+
+.note-editor.note-frame {
+    border-radius: 0.3rem !important;
+    padding: 0.3rem !important;
+}
+
+.user-list-hover:hover {
+    background-color: #a8a9aa !important;
+}
+
+.note-icon-bold, .note-icon-italic, .note-icon-underline, .note-icon-eraser, .note-icon-font, .note-icon-caret,
+.note-icon-picture, .note-icon-link {
+    color: #00675C !important;
+}
+
+.note-modal-content {
+    border-radius: 0.3rem;
+}
+
+.user-list .user-list-hover {
+    cursor: pointer;
+}
+
+.sn-checkbox-open-in-new-window {
+    display: none !important;
+}
+
+.user-list img {
+    width: 30px !important;
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse .navbar-nav .nav-item {
+        padding: 0.8rem;
+    }
+}
+
+.modal-backdrop.show {
+    opacity: 0.8 !important;
+    background-color: #000;
+}
+
+select {
+    -webkit-appearance: menulist !important;
+}
+
+.chat-message {
+    max-width: 100% !important;
+    max-height: 200px !important;
+    padding: 1% !important;
+}
+
+.navbar .navbar-nav .nav-item .nav-link {
+    font-weight: normal !important;
+}
+
+.bg-too-light {
+    background-color: #cccccc !important;
+}
+
+@media (max-height: 600px) {
+
+    .card-login .input-group {
+        margin-top: 10px;
+    }
+
+    .card-login .form-check {
+        padding-top: 10px;
+    }
+
+    .card .form-check {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .dropdown-menu.show {
+        display: block !important;
+        height: auto !important;
+    }
+}
+
+.text-male {
+    color: dodgerblue;
+}
+
+.text-female {
+    color: hotpink;
+}
+
+.text-trans {
+    color: purple
+}
+
+@media (min-width: 768px) {
+    .mobilenavbar {
+        display: none !important;
+    }
+
+    .mobilecontent {
+        display: block !important;
+    }
+
+    .mobilecontent.active {
+        display: block !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobilenavbar {
+        display: block !important;
+    }
+
+    .mobilecontent {
+        display: none !important;
+    }
+
+    .mobilecontent.active {
+        display: block !important;
+    }
+}
+
+.modal .modal-header .close {
+    opacity: 1 !important;
+}

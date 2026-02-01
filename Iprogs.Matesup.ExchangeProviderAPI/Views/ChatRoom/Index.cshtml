@@ -1,0 +1,211 @@
+﻿
+@{
+    ViewBag.Title = Model.First();
+}
+
+@model List<string>
+
+<div class="row" ng-controller="ChatRoomController" ng-init="Initialize();">
+    <div class="col-12">
+        <h2 class="text-center">{{SelectedRoom.ChatRoomName}}</h2>
+    </div>
+    <div class="col-9 p-1">
+        <div class="rounded">
+
+        </div>
+    </div>
+    <div class="col-3 p-1">
+        <div class="rounded">
+        </div>
+    </div>
+    <div class="col-12 p-1">
+        <div class="border rounded m-1 border-light">
+            <div class="text-center font-weight-bold p-1">
+                Welcome to the Arena - {{SelectedRoom.ChatRoomName}}
+                <p>
+                    <span ng-click="CopyCurrentRoomLink();">
+                        Your Chatroom Link <a href="javaScript:void(0);">https://www.matesup.com/cr/{{SelectedRoom.ChatRoomName}}</a>
+                        <span class="fa fa-copy" title="Copy to Clipboard!"></span>
+                    </span>
+                </p>
+            </div>
+            <div class="row m-1" ng-show="SelectedRoom.RoomOwner || (SelectedRoom.AlreadyMember && !SelectedRoom.IsBlocked )" style="min-height: 175px;">
+                <div class="col-md-10 col-sm-12">
+                    <div summernote config="messagBoxOptions" ng-model="NewMessage"></div>
+                </div>
+                <div class="col-md-2 col-sm-12 text-center p-1">
+                    <button class="btn btn-primary btn-sm btn-round" ng-click="SendNewMessage();">
+                        <span class="fa fa-send"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="row m-1" ng-show="SelectedRoom.IsBlocked">
+                You're blocked to send a message!
+            </div>
+        </div>
+        <div class="rounded m-1">
+            <span class="btn btn-round btn-sm"
+                  ng-class="showroommegaphone ? 'btn-primary' : 'btn-outline-primary'"
+                  ng-click="showRoomMegaphoneBox();">
+                <span class="fa fa-bullhorn"></span>  Megaphone
+            </span>
+            <span class="btn btn-round btn-sm"
+                  ng-class="showmessages ? 'btn-primary' : 'btn-outline-primary'"
+                  ng-click="showMessagesBox();">
+                <span class="fa fa-comments"></span>  Messages
+            </span>
+            <span class="btn btn-round btn-sm"
+                  ng-class="showroommembers ? 'btn-primary': 'btn-outline-primary'"
+                  ng-click="showRoomMembersBox();">
+                <span class="fa fa-group"></span>  Members List
+            </span>
+            <span class="btn btn-round btn-sm" ng-show="SelectedRoom.RoomOwner"
+                  ng-class="showroomactions ? 'btn-primary': 'btn-outline-primary'"
+                  ng-click="showRoomActionsBox();">
+                <span class="fa fa-gear"></span>  Room Actions
+            </span>
+        </div>
+
+        <div class="border rounded m-1 p-1 border-light" style="height: 70%; min-height: 50vh; max-height: 350px" ng-show="showroommegaphone">
+            <div class="pre-scrollable" style="min-height: 49vh">
+                <div infinite-scroll="LoadMoreAnnoucements()" infinite-scroll-distance="0"
+                     infinite-scroll-disabled='AnnIsLoadingMore' infinite-scroll-use-document-bottom="false">
+
+                    <div class="row m-1" ng-repeat="announcement in Announcements">
+
+                        <div class="col-md-12 col-sm-12 border rounded">
+                            <div class="p-0 chat-message overflow-auto d-inline-block">
+                                <a href="javaScript: void(0);" class="btn-link btn-primary" ng-click="GetUserDetails(announcement.UserProfileMaster.UserId);" style="display: inline-block;">
+                                    <span class="{{announcement.UserProfileMaster.LookupGender.GenderIcon}}" title="{{announcement.UserProfileMaster.LookupGender.Gender}}"></span>
+                                    <span>{{announcement.UserProfileMaster.NickName}}</span>
+                                    <span class="fa fa-caret-right"></span>
+                                </a>
+                            </div>
+                            <div class="p-0 chat-message overflow-auto d-inline-block" ng-bind-html="announcement.Announcement | trustHtmlContent"></div>
+                            <div class="p-0 chat-message overflow-auto d-inline-block">
+                                <a href="javaScript: void(0);" class="btn-link btn-primary" ng-click="SelectRoom(announcement.NewRoom);">
+                                    <span class="fa fa-building" ng-show="announcement.NewRoom !== null"></span> {{announcement.NewRoom.ChatRoomName}}
+                                    <span class="fa fa-caret-right" ng-show="announcement.NewRoom !== null"></span>
+                                </a>
+                            </div>
+                            <div class="row"></div>
+                            <label class="float-right">{{ConvertDateTime(announcement.SentOn)}}</label>
+                        </div>
+
+                    </div>
+
+                    <div class="row m-1">
+                        <div class="col-12 p-1">
+                            <p class="text-center" ng-hide="AnnFullyScrolled">
+                                <a href="javaScript:void(0);" ng-click="LoadMoreAnnoucements()" class="btn btn-link btn-primary">Load More...</a>
+                            </p>
+                            <p class="text-center" ng-show="AnnFullyScrolled">
+                                <a href="javaScript:void(0);" class="btn btn-link btn-primary">No more Announcements.</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded m-1 p-1 border-light" style="height: 70%; min-height: 50vh; max-height: 350px" ng-show="showmessages">
+            <div class="pre-scrollable" style="min-height: 49vh">
+
+                <div infinite-scroll="LoadMoreMessages()" infinite-scroll-distance="0"
+                     infinite-scroll-disabled='IsLoadingMore' infinite-scroll-use-document-bottom="false">
+
+                    <div class="row m-1" ng-repeat="message in MessagesList">
+
+                        <div class="col-md-12 col-sm-12 border rounded">
+                            <div ng-if="message.UserId !== CurrentUser.UserId" class="row rounded-top border-bottom bg-too-light pl-1">
+                                <a href="javaScript: void(0);" class="btn-link btn-white" ng-click="GetUserDetails(message.UserProfileMaster.UserId);">
+                                    {{message.UserProfileMaster.NickName}}
+                                    <span class="fa fa-caret-right"></span>
+                                </a>
+                            </div>
+                            <div class="row rounded-top border-bottom bg-too-light text-secondary font-weight-bolder" ng-if="message.UserId === CurrentUser.UserId">
+                                <div class="col-12">
+                                    <div class="pull-right">
+                                        <span class="fa fa-caret-left"></span>Me
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-bind-html="message.Message | trustHtmlContent" class="chat-message overflow-auto p-1"></div>
+                            <label class="float-right">{{ConvertDateTime(message.SentOn)}}</label>
+                        </div>
+
+                    </div>
+
+                    <div class="row m-1">
+                        <div class="col-12 p-1">
+                            <p class="text-center" ng-hide="FullyScrolled">
+                                <a href="javaScript:void(0);" ng-click="LoadMoreMessages()" class="btn btn-link btn-primary">Load More...</a>
+                            </p>
+                            <p class="text-center" ng-show="FullyScrolled">
+                                <a href="javaScript:void(0);" class="btn btn-link btn-primary">No more messages.</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded m-1 p-1 border-light" style="height: 70%; min-height: 50vh; max-height: 350px" ng-show="showroommembers">
+            <div class="pre-scrollable" style="min-height: 49vh">
+                <div @*infinite-scroll="LoadMoreMessages()" infinite-scroll-distance="0"
+                     infinite-scroll-disabled='IsLoadingMore' infinite-scroll-use-document-bottom="false"*@>
+                    <div ng-repeat="user in RoomMembers" class="p-2 border-bottom border-top rounded user-list-hover">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12" ng-click="GetUserDetails(user.UserId);">
+                                <div class="pt-3">
+                                    <span><img src="{{'/Locker/ProfilePic?Id=' + user.UserId}}" alt="" class="rounded-circle img-fluid" style="height: 25px; width: 25px;"></span>
+                                    <span class="{{user.LookupGender.GenderIcon}}" title="{{user.LookupGender.Gender}}"></span>
+                                    <span>{{user.NickName}}</span>
+                                    <span ng-show="SelectedRoom.RoomOwnerId === user.UserId">(Admin)</span>
+                                    <span class="fa fa-id-badge" ng-show="SelectedRoom.RoomOwnerId === user.UserId"></span>
+                                    <span class="text-primary fa fa-check-circle" ng-show="user.VerifiedUser" title="Verified User"></span>
+                                    <span class="text-primary flag-icon flag-icon-{{user.LookupCountry.CountryCode.toLowerCase()}} float-right" title="{{user.LookupCountry.Name}}"></span>
+                                    <span class="fa fa-circle float-right" style="color: lightgreen" ng-show="user.Online" title="Online"></span>
+                                    <span class="fa fa-circle-o float-right" ng-hide="user.Online" title="Offline"></span>
+                                    <span class="text-primary fa fa-frown-o float-right" ng-show="user.IsBlocked" title="Blocked User"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div ng-show="user.UserId !== CurrentUser.UserId">
+                                    <span class="btn btn-primary btn-sm" ng-show="SelectedRoom.RoomOwner && !user.IsBlocked"
+                                          ng-click="ChatRoomBlockUser(user.UserId, SelectedRoom.Id)">
+                                        Block
+                                    </span>
+                                    <span class="btn btn-primary btn-sm" ng-show="SelectedRoom.RoomOwner && user.IsBlocked"
+                                          ng-click="ChatRoomUnBlockUser(user.UserId, SelectedRoom.Id)">
+                                        Unblock
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded m-1 p-1 border-light" style="height: 70%; min-height: 50vh; max-height: 350px" ng-show="showroomactions">
+            <div class="pre-scrollable" style="min-height: 49vh">
+                <div @*infinite-scroll="LoadMoreMessages()" infinite-scroll-distance="0"
+                     infinite-scroll-disabled='IsLoadingMore' infinite-scroll-use-document-bottom="false"*@>
+                    <div class="p-2 border-bottom border-top rounded user-list-hover" ng-click="ClearChatRoomMessages(SelectedRoom.Id)">
+                        <span><span class="fa fa-eraser"></span> Clear Messages</span>
+                    </div>
+                    <div class="p-2 border-bottom border-top rounded user-list-hover" ng-click="ClearChatRoomAnnouncements(SelectedRoom.Id)">
+                        <span><span class="fa fa-eraser"></span> Clear Announcements</span>
+                    </div>
+                    <div class="p-2 border-bottom border-top rounded user-list-hover" ng-click="EditRoomDetails(SelectedRoom);">
+                        <span><span class="fa fa-lock"></span> Change Room Settings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

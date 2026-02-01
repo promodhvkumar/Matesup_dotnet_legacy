@@ -1,0 +1,162 @@
+﻿
+@{
+    ViewBag.Title = "Frame";
+    Layout = "~/Views/Shared/_FrameLayout.cshtml";
+}
+
+<p id="currentStatus" class="currentStatus"></p>
+<iframe id="mainWindow" frameborder="0" width="100" height="100" class="frame"></iframe>
+<div id="splashscreen" class="app">
+    <h1 class="primary">Mates<span class="secondary">Up</span></h1>
+    <div id="deviceready" class="blink">
+        <p id="connected" class="event received">Connected. Please wait...!</p>
+        <p id="noconnection" class="event noconnection">No Connectivity!</p>
+        <span>&nbsp;</span>
+        <p id="connecting" class="event listening">Connecting...</p>
+        <p id="tryagain" class="primary">Try Again!</p>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    (function () {
+        var retryCount = 0;
+        //document.getElementById('retryCount').innerHTML = window.location.href;
+        var BaseURL = 'https://www.matesup.com/';
+
+        var mainWindow = document.getElementById('mainWindow');
+        var connecting = document.getElementById('connecting');
+        var connected = document.getElementById('connected');
+        var noconnection = document.getElementById('noconnection');
+        var tryAgain = document.getElementById('tryagain');
+        var splashScreen = document.getElementById('splashscreen');
+        var currentStatus = document.getElementById('currentStatus');
+
+        var connectivityCheckTimer;
+
+        resetWindow();
+        currentStatus.innerHTML = 'Device Start';
+
+        setTimeout(function () {
+            CheckConnectivity();
+        }, 3000);
+
+        //CheckConnectivity();
+
+        tryAgain.onclick = function () {
+            //document.getElementById('retryCount').innerHTML = retryCount;
+            CheckConnectivity();
+        };
+
+        function onConnected() {
+
+        }
+
+        function resetWindow() {
+            connecting.innerHTML = 'Connecting...';
+            mainWindow.style.display = 'none';
+            connecting.style.display = 'block';
+            connected.style.display = 'none';
+            noconnection.style.display = 'none';
+            tryAgain.style.display = 'none';
+            splashScreen.style.display = 'block';
+        }
+
+        function ClearConnectivityTimer() {
+            if (connectivityCheckTimer !== null && connectivityCheckTimer !== undefined) {
+                clearTimeout(connectivityCheckTimer);
+            }
+        }
+
+        function CheckConnectivity() {
+
+            currentStatus.innerHTML = 'Connectivity Check';
+
+            var xhttpCheckConnectivity = new XMLHttpRequest();
+
+            xhttpCheckConnectivity.onerror = function () {
+
+                connecting.innerHTML = 'ReConnecting (' + retryCount + ')...';
+                splashScreen.style.display = 'block';
+                mainWindow.style.display = 'none';
+                connecting.style.display = 'block';
+                connected.style.display = 'none';
+                noconnection.style.display = 'block';
+                tryAgain.style.display = 'block';
+
+                retryCount++;
+                currentStatus.innerHTML = 'Connectivity Error' + retryCount;
+
+                ClearConnectivityTimer();
+
+                connectivityCheckTimer = setTimeout(function () {
+                    currentStatus.innerHTML = 'Connectivity Timer Hit' + retryCount;
+                    CheckConnectivity();
+                }, 10000);
+            };
+
+            xhttpCheckConnectivity.onreadystatechange = function () {
+                currentStatus.innerHTML = 'Connectivity Changes';
+                if (this.readyState === 4 && this.status === 200) {
+                    retryCount = 0;
+                    currentStatus.innerHTML = 'Connectivity Success';
+
+                    if (mainWindow !== null && mainWindow !== undefined) {
+                        setInterval(function () {
+                            backgroundConnectivityCheck();
+                        }, 30000);
+                        redirectToApp();
+                    }
+                }
+            };
+            xhttpCheckConnectivity.open("GET", BaseURL + 'home/connectivity', true);
+            xhttpCheckConnectivity.send();
+        }
+
+        function PostAppData() {
+
+        }
+
+        function redirectToApp() {
+            mainWindow.setAttribute('src',
+                @( Html.Raw(User.Identity.IsAuthenticated ? "'/home/arena'" : "'/home/landing'") )
+            );
+            setTimeout(function () {
+                mainWindow.style.display = "block";
+                splashScreen.style.display = 'none';
+            }, 3000);
+        }
+
+        function backgroundConnectivityCheck() {
+            var xhttpCheckConnectivity = new XMLHttpRequest();
+
+            xhttpCheckConnectivity.onerror = function () {
+
+                connecting.innerHTML = 'ReConnecting (' + retryCount + ')...';
+                splashScreen.style.display = 'block';
+                mainWindow.style.display = 'none';
+                connecting.style.display = 'block';
+                connected.style.display = 'none';
+                noconnection.style.display = 'block';
+                tryAgain.style.display = 'block';
+
+                retryCount++;
+            };
+
+            xhttpCheckConnectivity.onreadystatechange = function () {
+                currentStatus.innerHTML = 'Connectivity Changes';
+                if (this.readyState === 4 && this.status === 200) {
+                    retryCount = 0;
+                    currentStatus.innerHTML = 'Connectivity Success';
+
+                    if (mainWindow !== null && mainWindow !== undefined) {
+                        mainWindow.style.display = "block";
+                        splashScreen.style.display = 'none';
+                    }
+                }
+            };
+            xhttpCheckConnectivity.open("GET", BaseURL + 'home/connectivity', true);
+            xhttpCheckConnectivity.send();
+        }
+    })();
+</script>

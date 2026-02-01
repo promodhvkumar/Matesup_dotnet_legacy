@@ -1,0 +1,217 @@
+﻿@{
+    ViewBag.Title = "Search";
+}
+
+<div class="row"  ng-controller="SearchController" ng-init="Initialize();">
+    <div class="col-12">
+        <h2 class="text-center">Search</h2>
+    </div>
+    <div class="col-9 p-1">
+        <div class="rounded">
+
+        </div>
+    </div>
+    <div class="col-3 p-1">
+        <div class="rounded">
+        </div>
+    </div>
+
+    <div class="col-12 p-1">
+        <div class="rounded m-1">
+            <span class="btn btn-round btn-sm"
+                  ng-class="showusers ? 'btn-primary' : 'btn-outline-primary'"
+                  ng-click="showUsersBox();">
+                <span class="fa fa-users"></span>  Users
+            </span>
+            <span class="btn btn-round btn-sm"
+                  ng-class="showarenas ? 'btn-primary' : 'btn-outline-primary'"
+                  ng-click="showArenasBox();">
+                <span class="fa fa-building"></span>  Arenas
+            </span>
+        </div>
+    </div>
+
+    <div class="col-12 p-1" ng-show="showusers">
+        <div class="border rounded border-light p-1 user-list">
+            <h4 class="text-center font-weight-bolder">
+                Search Users
+                <span class="fa fa-refresh" ng-click="GetUsersList();"></span>
+            </h4>
+            <div class="border rounded p-1">
+                <div class="text-center" ng-click="activeusersfilter = !activeusersfilter">
+                    <button class="btn btn-link btn-primary btn-sm text-center">
+                        <span class="fa fa-filter"></span>
+                        Filters
+                        <span class="fa fa-caret-down" ng-show="!activeusersfilter"></span>
+                        <span class="fa fa-caret-right" ng-show="activeusersfilter"></span>
+                    </button>
+                </div>
+                <div class="container" ng-show="activeusersfilter">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12 p-1">
+                            <div class="border rounded p-1">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                    </div>
+                                    <input type="text" class="form-control"
+                                           placeholder="Search Users" autocomplete="false"
+                                           ng-model="UserSearch.SearchTerm" ng-change="GetSearchUsersList();">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 p-1">
+                            <div class="border rounded p-1">
+                                <div class="togglebutton d-inline-block">
+                                    <label>
+                                        <input type="checkbox" checked=""
+                                               ng-model="UserSearch.OnlyOnline" ng-change="GetSearchUsersList();">
+                                        <span class="toggle"></span>
+                                        <span class="text-primary">Only Online Users</span>
+                                    </label>
+                                </div>
+                                <div class="togglebutton d-inline-block">
+                                    <label>
+                                        <input type="checkbox" checked=""
+                                               ng-model="UserSearch.OnlyVerifiedUsers" ng-change="GetSearchUsersList();">
+                                        <span class="toggle"></span>
+                                        <span class="text-primary">Only Verified Users</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 p-1">
+                            <div class="border rounded p-1">
+                                <div class="d-inline-block">Gender &nbsp; </div>
+                                <div class="form-check d-inline-block border-left border-right p-1">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="radio" name="Gender" id="Gender" value="0"
+                                               ng-model="UserSearch.Gender" ng-change="GetSearchUsersList();"> All
+                                        <span class="circle">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="form-check d-inline-block border-left border-right p-1">
+                                    <label class="form-check-label text-male">
+                                        <input class="form-check-input" type="radio" name="Gender" id="Gender" value="1"
+                                               ng-model="UserSearch.Gender" ng-change="GetSearchUsersList();"> <label class="text-male fa fa-mars"></label> Male
+                                        <span class="circle">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="form-check d-inline-block border-left border-right p-1">
+                                    <label class="form-check-label text-female">
+                                        <input class="form-check-input" type="radio" name="Gender" id="Gender" value="2"
+                                               ng-model="UserSearch.Gender" ng-change="GetSearchUsersList();"><label class="text-female fa fa-venus"></label> Female
+                                        <span class="circle">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="form-check d-inline-block border-left border-right p-1">
+                                    <label class="form-check-label text-trans">
+                                        <input class="form-check-input" type="radio" name="Gender" id="Gender" value="3"
+                                               ng-model="UserSearch.Gender" ng-change="GetSearchUsersList();"> <label class="text-trans fa fa-transgender"></label> Trans
+                                        <span class="circle">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="form-check d-inline-block border-left border-right p-1">
+                                    <label class="form-check-label text-info">
+                                        <input class="form-check-input" type="radio" name="Gender" id="Gender" value="4"
+                                               ng-model="UserSearch.Gender" ng-change="GetSearchUsersList();"> <label class="text-info fa fa-genderless"></label> Don't Mention
+                                        <span class="circle">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ng-repeat="user in SearchUsersList" ng-click="SelectUser(user);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span><img src="{{'/Locker/ProfilePic?Id=' + user.UserId}}" alt="" class="rounded-circle img-fluid" style="height: 25px; width: 25px;"></span>
+                <span class="{{user.LookupGender.GenderIcon}}" title="{{user.LookupGender.Gender}}"></span>
+                <span>{{user.NickName}}</span>
+                <span class="text-info fa fa-check-circle" ng-show="user.VerifiedUser" title="Verified User"></span>
+                <span class="text-primary flag-icon flag-icon-{{(user.LookupCountry.CountryCode).toLowerCase()}} float-right" title="{{user.LookupCountry.Name}}"></span>
+                <span class="text-success fa fa-circle float-right" ng-show="user.Online" title="Online"></span>
+                <span class="text-success fa fa-circle-o float-right" ng-hide="user.Online" title="Offline"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-1" ng-show="showarenas">
+        <div class="border rounded border-light p-1 user-list">
+            <h4 class="text-center font-weight-bolder">
+                Search Arenas
+                <span class="fa fa-refresh" ng-click="GetSearchRoomsList();"></span>
+            </h4>
+            <div class="border rounded p-1">
+                <div class="text-center" ng-click="activewoomsfilter = !activewoomsfilter">
+                    <button class="btn btn-link btn-primary btn-sm text-center">
+                        <span class="fa fa-filter"></span>
+                        Filters
+                        <span class="fa fa-caret-down" ng-show="!activewoomsfilter"></span>
+                        <span class="fa fa-caret-right" ng-show="activewoomsfilter"></span>
+                    </button>
+                </div>
+                <div class="container" ng-show="activewoomsfilter">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12 p-1">
+                            <div class="border rounded p-1">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                    </div>
+                                    <input type="text" class="form-control"
+                                           placeholder="Search Users" autocomplete="false"
+                                           ng-model="RoomSearch.SearchTerm" ng-change="GetSearchRoomsList();">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 p-1">
+                            <div class="border rounded p-1">
+                                <div class="togglebutton d-inline-block">
+                                    <label>
+                                        <input type="checkbox" checked=""
+                                               ng-model="RoomSearch.SkipAlreadyOwned" ng-change="GetSearchRoomsList();">
+                                        <span class="toggle"></span>
+                                        <span class="text-primary">Skip Already Owned</span>
+                                    </label>
+                                </div>
+                                <div class="togglebutton d-inline-block">
+                                    <label>
+                                        <input type="checkbox" checked=""
+                                               ng-model="RoomSearch.SkipAlreadyJoined" ng-change="GetSearchRoomsList();">
+                                        <span class="toggle"></span>
+                                        <span class="text-primary">Skip Already Joined</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ng-repeat="room in SearchRoomsList" ng-click="SelectRoom(room);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span title="{{room.Description}}">
+                    <span class="fa fa-building"></span>
+                    <span class="fa fa-lock" ng-show="room.PasswordProtected" title="Password Protected"></span>
+                    {{room.ChatRoomName}}
+                    <span class="badge badge-info float-right" title="Active/ Total Users">{{room.ActiveUsers}}/{{room.TotalUsers}}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>

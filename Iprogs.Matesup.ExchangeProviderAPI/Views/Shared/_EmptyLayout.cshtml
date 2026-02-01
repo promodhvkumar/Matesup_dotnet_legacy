@@ -1,0 +1,68 @@
+﻿@{
+    string ReturnUrl = string.Empty;
+}
+
+@{
+    try
+    {
+        var routeValues = Request.RequestContext.RouteData.Values;
+        object controllerName;
+        object chatRoomName;
+
+        if (routeValues.Keys.Contains("controller") && routeValues.TryGetValue("controller", out controllerName)
+            && routeValues.Keys.Contains("name") && routeValues.TryGetValue("name", out chatRoomName))
+        {
+            if(controllerName.ToString().ToLower() == "chatroom"
+                && !string.IsNullOrWhiteSpace(chatRoomName.ToString()))
+            {
+                ReturnUrl += System.Web.HttpUtility.UrlEncode(@"/") + "ChatRoom" + System.Web.HttpUtility.UrlEncode(@"/");
+                ReturnUrl += chatRoomName.ToString().ToLower();
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        ReturnUrl = ex.Message;
+    }
+}
+<div id="view" style="display: none;">
+    @RenderBody()
+</div>
+
+<script type="text/javascript">
+    (function () {
+        var check = document.getElementById('appCheck')
+        if (!(check != null && check != undefined && check)) {
+            window.location.href = "/Home/Index?ReturnUrl=@ReturnUrl";
+        }
+        else {
+            $(document).ready(function () {
+
+                $('#view').show();
+
+                $('#masterContainer').bootstrapMaterialDesign();
+
+                $('.datetimepicker').datetimepicker({
+                    minDate: moment().subtract(18, 'years'),
+                    maxDate: moment().format(),
+                    format: 'DD/MM/YYYY',
+                    showClose: true,
+                    showTodayButton: true,
+                    icons: {
+                        //time: "fa fa-clock-o",
+                        date: "fa fa-calendar",
+                        up: "fa fa-chevron-up",
+                        down: "fa fa-chevron-down",
+                        previous: 'fa fa-chevron-left',
+                        next: 'fa fa-chevron-right',
+                        today: 'fa fa-clock-o',
+                        clear: 'fa fa-trash',
+                        close: 'fa fa-remove'
+                    }
+                });
+            });
+        }
+    })();
+</script>
+
+@RenderSection("scripts", required: false)

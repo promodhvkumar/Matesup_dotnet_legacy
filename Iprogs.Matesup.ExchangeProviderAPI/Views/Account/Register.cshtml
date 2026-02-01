@@ -1,0 +1,94 @@
+﻿@using Iprogs.Matesup.ExchangeProviderAPI.Models
+@using BotDetect.Web.Mvc
+@using Iprogs.Matesup.ExchangeProviderAPI.Helpers
+
+@model Iprogs.Matesup.ExchangeProviderAPI.Models.RegisterViewModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewBag.Title = "Sign Up";
+}
+
+@section Styles  {
+    <link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl" rel="stylesheet" type="text/css" />
+}
+
+@*<h2 class="text-center text-primary">Sign Up!</h2>*@
+
+@using (Html.BeginForm("Register", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    <h6 class="text-center">Create your account Now!</h6>
+    @Html.ValidationSummary("", new { @class = "text-danger" })
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text">
+                <i class="material-icons">mail</i>
+            </span>
+        </div>
+        <input type="email" class="form-control" name="Email" id="Email" placeholder="Email...">
+    </div>
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text">
+                <i class="material-icons">lock_outline</i>
+            </span>
+        </div>
+        <input type="password" class="form-control" name="Password" id="Password" placeholder="Password...">
+    </div>
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text">
+                <i class="material-icons">lock_outline</i>
+            </span>
+        </div>
+        <input type="password" class="form-control" name="ConfirmPassword" id="ConfirmPassword" placeholder="Confirm Password...">
+    </div>
+    if (HtmlHelpers.IsCaptchaEnabled)
+    {
+        <div class="input-group">
+            <div class="offset-1 col-md-10">
+                <div class="checkbox">
+                    @{
+                        MvcCaptcha captcha = new MvcCaptcha("MatesUpCaptcha");
+                        captcha.ImageStyle = BotDetect.ImageStyle.BlackOverlap;
+                        captcha.SoundEnabled = false;
+                        captcha.CodeLength = BotDetect.CaptchaRandomization.GetRandomCodeLength(4, 6);
+                        captcha.UserInputID = "CaptchaCode";
+                        captcha.HelpLinkText = "powered by BOTDETECT CAPTCHA";
+                        captcha.ImageSize = new System.Drawing.Size(200, 40);
+                        @Html.Captcha(captcha)
+                        @*@Html.TextBox("CaptchaCode")*@
+                        <input type="text" class="form-control" name="CaptchaCode" id="CaptchaCode" />
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    <div>
+        <div class="text-center">
+            <input type="submit" value="Sign Up" class="btn btn-primary" />
+        </div>
+    </div>
+}
+@if (HtmlHelpers.ThirdPartyLoginEnabled)
+{
+<div class="col-12">
+    <div id="socialLoginForm" class="row">
+        @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+    </div>
+</div>
+}
+
+<div class="row border-bottom ml-2">&nbsp;</div>
+@*<hr />*@
+
+<div class="input-group">
+    <div class="col-12 text-center">
+        <label>Already Have Account? </label>
+        @Html.ActionLink("Sign In!", "Login")
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

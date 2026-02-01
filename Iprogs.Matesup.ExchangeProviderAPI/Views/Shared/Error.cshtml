@@ -1,0 +1,16 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewBag.Title = "Error";
+}
+
+<div class="container">
+    <h3 class="text-danger text-center">Error</h3>
+    <h4 class="text-danger">An error occurred while processing your request.  Please try again later or contact our support team.</h4>
+    <div class="text-center">
+        <a class="btn-link btn-primary" href="@Url.Action("Index", "Home")">
+            <span class="fa fa-home"></span> Back to Home
+        </a>
+    </div>
+</div>

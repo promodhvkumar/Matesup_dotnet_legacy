@@ -1,0 +1,109 @@
+﻿@using Iprogs.Matesup.ExchangeProviderAPI.Models
+@using BotDetect.Web.Mvc
+@using Iprogs.Matesup.ExchangeProviderAPI.Helpers
+
+@model LoginViewModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewBag.Title = "Sign In";
+}
+
+@section Styles  {
+    <link href="@BotDetect.Web.CaptchaUrls.Absolute.LayoutStyleSheetUrl" rel="stylesheet" type="text/css" />
+}
+
+<div class="row">
+    <div class="col-12">
+        <section id="loginForm">
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                <h6 class="text-center">Get in to rock Up with your Mates!</h6>
+                @Html.ValidationSummary("", new { @class = "text-danger" })
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <i class="material-icons">mail</i>
+                        </span>
+                    </div>
+                    <input type="email" class="form-control" name="Email" id="Email" placeholder="Email...">
+                </div>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <i class="material-icons">lock_outline</i>
+                        </span>
+                    </div>
+                    <input type="password" class="form-control" name="Password" id="Password" placeholder="Password...">
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input class="form-check-input form-control" type="checkbox" name="RememberMe" id="RememberMe" value="true"> Remember Me
+                        <span class="form-check-sign">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                </div>
+                if (HtmlHelpers.IsCaptchaEnabled)
+                {
+                    <div class="input-group">
+                        <div class="offset-1 col-md-10">
+                            <div class="checkbox">
+                                @{
+                                    MvcCaptcha captcha = new MvcCaptcha("MatesUpCaptcha");
+                                    captcha.ImageStyle = BotDetect.ImageStyle.BlackOverlap;
+                                    captcha.SoundEnabled = false;
+                                    captcha.CodeLength = BotDetect.CaptchaRandomization.GetRandomCodeLength(4, 6);
+                                    captcha.UserInputID = "CaptchaCode";
+                                    captcha.HelpLinkText = "powered by BOTDETECT CAPTCHA";
+                                    captcha.ImageSize = new System.Drawing.Size(200, 40);
+                                    @Html.Captcha(captcha)
+                                    @*@Html.TextBox("CaptchaCode")*@
+                                    <input type="text" class="form-control" name="CaptchaCode" id="CaptchaCode" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="row">
+                    @*<div class="col-md-9 col-sm-12 pt-3">
+                            @Html.ActionLink("Forgot Password?", "ForgotPassword")
+                        </div>*@
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <input type="submit" value="Sign in" class="btn btn-primary" />
+                    </div>
+                </div>
+            }
+            @if (HtmlHelpers.ThirdPartyLoginEnabled)
+            {
+            <div class="col-12">
+                <div id="socialLoginForm" class="row">
+                    @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+                </div>
+            </div>
+            }
+            <div class="row border-bottom ml-2">&nbsp;</div>
+            @*<hr />*@
+            <div class="row">
+                <div class="col-12 text-center">
+                    <label>Don't have account! </label>
+                    @if (ViewBag.ReturnUrl != null && !string.IsNullOrWhiteSpace(ViewBag.ReturnUrl))
+                    {
+                        @Html.ActionLink("Sign Up Now!", "Register", new { ReturnUrl = ViewBag.ReturnUrl })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Sign Up Now!", "Register")
+                    }
+                </div>
+                <div class="col-12 text-center">
+                    @Html.ActionLink("Forgot Password?", "ForgotPassword")
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

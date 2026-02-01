@@ -1,0 +1,127 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "APIs", "APIs", "{BEA3639A-6C38-4947-8F5B-2C15386E3EDF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ExchangeAPI", "ExchangeAPI", "{C5A03FE9-98DE-42E4-A20F-9C70AD51771B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Apps", "Apps", "{BD1B1AE2-26FD-45C2-9C82-9774D7F32DF5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MobileApps", "MobileApps", "{B2FE8688-2B61-4B21-8617-AC21A85549AE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Windows", "Windows", "{418E8F1D-B94F-4C1F-A8C9-D009D4CE2D85}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Android", "Android", "{4DDF6218-4035-4674-BF72-26136C54772C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "iOS", "iOS", "{317E2F0E-577A-4712-92B6-EEC8D0BF8A74}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iprogs.Matesup.ExchangeProviderAPI", "Iprogs.Matesup.ExchangeProviderAPI\Iprogs.Matesup.ExchangeProviderAPI.csproj", "{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iprogs.Matesup.Models", "Iprogs.Matesup.Models\Iprogs.Matesup.Models.csproj", "{E89CF0A7-8D8D-4204-B517-C331045FBDB8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cordova", "Cordova", "{CAA06DE1-8A26-469F-9B6A-7C7942FC10DB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CoreApp", "CoreApp", "{4AF6EF5A-E87C-470D-99A4-743427B721F2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Angular", "Angular", "{405848FF-83AE-4904-81D8-2C5C67CC91FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Android = Debug|Android
+		Debug|Any CPU = Debug|Any CPU
+		Debug|iOS = Debug|iOS
+		Debug|Windows-ARM = Debug|Windows-ARM
+		Debug|Windows-x64 = Debug|Windows-x64
+		Debug|Windows-x86 = Debug|Windows-x86
+		Release|Android = Release|Android
+		Release|Any CPU = Release|Any CPU
+		Release|iOS = Release|iOS
+		Release|Windows-ARM = Release|Windows-ARM
+		Release|Windows-x64 = Release|Windows-x64
+		Release|Windows-x86 = Release|Windows-x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Android.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Android.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|iOS.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|iOS.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-ARM.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-ARM.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-x64.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-x64.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-x86.ActiveCfg = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Debug|Windows-x86.Build.0 = Debug|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Android.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Android.Build.0 = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|iOS.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|iOS.Build.0 = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-ARM.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-ARM.Build.0 = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-x64.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-x64.Build.0 = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-x86.ActiveCfg = Release|Any CPU
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0}.Release|Windows-x86.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Android.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Android.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|iOS.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|iOS.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-ARM.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-ARM.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-x64.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-x64.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-x86.ActiveCfg = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Debug|Windows-x86.Build.0 = Debug|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Android.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Android.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|iOS.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|iOS.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-ARM.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-ARM.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-x64.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-x64.Build.0 = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-x86.ActiveCfg = Release|Any CPU
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8}.Release|Windows-x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C5A03FE9-98DE-42E4-A20F-9C70AD51771B} = {BEA3639A-6C38-4947-8F5B-2C15386E3EDF}
+		{B2FE8688-2B61-4B21-8617-AC21A85549AE} = {BD1B1AE2-26FD-45C2-9C82-9774D7F32DF5}
+		{418E8F1D-B94F-4C1F-A8C9-D009D4CE2D85} = {B2FE8688-2B61-4B21-8617-AC21A85549AE}
+		{4DDF6218-4035-4674-BF72-26136C54772C} = {B2FE8688-2B61-4B21-8617-AC21A85549AE}
+		{317E2F0E-577A-4712-92B6-EEC8D0BF8A74} = {B2FE8688-2B61-4B21-8617-AC21A85549AE}
+		{1C8143AF-5604-417C-9DEC-86FD0EB69CF0} = {C5A03FE9-98DE-42E4-A20F-9C70AD51771B}
+		{E89CF0A7-8D8D-4204-B517-C331045FBDB8} = {C5A03FE9-98DE-42E4-A20F-9C70AD51771B}
+		{CAA06DE1-8A26-469F-9B6A-7C7942FC10DB} = {B2FE8688-2B61-4B21-8617-AC21A85549AE}
+		{4AF6EF5A-E87C-470D-99A4-743427B721F2} = {BEA3639A-6C38-4947-8F5B-2C15386E3EDF}
+		{405848FF-83AE-4904-81D8-2C5C67CC91FE} = {BD1B1AE2-26FD-45C2-9C82-9774D7F32DF5}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {80ED729E-8A3B-42CB-82F8-B5734E7A2B5F}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://iprogssolutions.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Iprogs.Matesup.Models\\Iprogs.Matesup.Models.csproj
+		SccProjectTopLevelParentUniqueName1 = IPROGS.MATESUP.sln
+		SccProjectName1 = Iprogs.Matesup.Models
+		SccLocalPath1 = Iprogs.Matesup.Models
+		SccProjectUniqueName2 = Iprogs.Matesup.ExchangeProviderAPI\\Iprogs.Matesup.ExchangeProviderAPI.csproj
+		SccProjectTopLevelParentUniqueName2 = IPROGS.MATESUP.sln
+		SccProjectName2 = Iprogs.Matesup.ExchangeProviderAPI
+		SccLocalPath2 = Iprogs.Matesup.ExchangeProviderAPI
+	EndGlobalSection
+EndGlobal

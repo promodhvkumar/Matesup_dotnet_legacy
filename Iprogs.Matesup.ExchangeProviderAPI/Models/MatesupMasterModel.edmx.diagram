@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4758b8b1a2ff4940b6df5e9e9327886d" Name="Diagram1" ZoomLevel="86" ShowGrid="false" SnapToGrid="true">
+        <EntityTypeShape EntityType="MatesupModel.ActiveUsers" Width="1.5" PointX="9.75" PointY="25.125" />
+        <EntityTypeShape EntityType="MatesupModel.AspNetRoles" Width="1.5" PointX="3" PointY="11.75" />
+        <EntityTypeShape EntityType="MatesupModel.AspNetUserClaims" Width="1.5" PointX="7.5" PointY="8.25" />
+        <EntityTypeShape EntityType="MatesupModel.AspNetUserLogins" Width="1.5" PointX="0.5" PointY="19.75" />
+        <EntityTypeShape EntityType="MatesupModel.AspNetUsers" Width="1.5" PointX="5.25" PointY="10.5" />
+        <EntityTypeShape EntityType="MatesupModel.ChatMaster" Width="1.5" PointX="9.75" PointY="13.5" />
+        <EntityTypeShape EntityType="MatesupModel.ChatMasterAttachments" Width="1.5" PointX="12" PointY="18.75" />
+        <EntityTypeShape EntityType="MatesupModel.ChatRoomBlockedUsers" Width="1.5" PointX="15" PointY="14" />
+        <EntityTypeShape EntityType="MatesupModel.ChatRoomMaster" Width="1.5" PointX="12.75" PointY="13.125" />
+        <EntityTypeShape EntityType="MatesupModel.ChatRoomUserMapping" Width="1.5" PointX="15" PointY="11" />
+        <EntityTypeShape EntityType="MatesupModel.LookupChatRoomType" Width="1.5" PointX="10.5" PointY="22.5" />
+        <EntityTypeShape EntityType="MatesupModel.LookupCity" Width="1.5" PointX="5.25" PointY="17.875" />
+        <EntityTypeShape EntityType="MatesupModel.LookupCountry" Width="1.5" PointX="0.75" PointY="10.375" />
+        <EntityTypeShape EntityType="MatesupModel.LookupGender" Width="1.5" PointX="5.25" PointY="21.25" />
+        <EntityTypeShape EntityType="MatesupModel.LookupRelationshipStatus" Width="1.5" PointX="5.25" PointY="24" />
+        <EntityTypeShape EntityType="MatesupModel.LookupState" Width="1.5" PointX="3" PointY="17.75" />
+        <EntityTypeShape EntityType="MatesupModel.UserInterestedIn" Width="1.5" PointX="9.75" PointY="27.5" />
+        <EntityTypeShape EntityType="MatesupModel.UserProfileMaster" Width="1.5" PointX="7.5" PointY="11.75" />
+        <AssociationConnector Association="MatesupModel.FK__ActiveUse__UserI__078C1F06" />
+        <AssociationConnector Association="MatesupModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="MatesupModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfi__UserI__3E52440B" />
+        <AssociationConnector Association="MatesupModel.FK__ChatMaste__ChatI__71D1E811" />
+        <AssociationConnector Association="MatesupModel.FK__ChatMaste__ChatR__2A4B4B5E" />
+        <AssociationConnector Association="MatesupModel.FK__ChatMaste__Reply__5AEE82B9" />
+        <AssociationConnector Association="MatesupModel.FK__ChatMaste__UserI__0880433F" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomB__Block__0C50D423" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomB__Block__0E391C95" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomB__ChatR__671F4F74" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomM__ChatR__6BE40491" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomM__Creat__11158940" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomM__RoomO__1209AD79" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomU__ChatR__2F10007B" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomU__UserI__12FDD1B2" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfil__City__2645B050" />
+        <AssociationConnector Association="MatesupModel.FK_CityMaster_StateMaster" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfi__Count__282DF8C2" />
+        <AssociationConnector Association="MatesupModel.FK_StateMaster_CountryMaster" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfi__Gende__25518C17" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfi__Relat__2BFE89A6" />
+        <AssociationConnector Association="MatesupModel.FK__UserProfi__State__2739D489" />
+        <AssociationConnector Association="MatesupModel.FK__UserInter__UserI__13F1F5EB" />
+        <AssociationConnector Association="MatesupModel.AspNetUserRoles" />
+        <EntityTypeShape EntityType="MatesupModel.UserPics" Width="1.5" PointX="9.75" PointY="18.125" />
+        <AssociationConnector Association="MatesupModel.FK__UserPics__UserId__16CE6296" />
+        <EntityTypeShape EntityType="MatesupModel.ErrorLogs" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="MatesupModel.Logs" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="MatesupModel.LookupChatRoomPrivacy" Width="1.5" PointX="0.75" PointY="3.875" />
+        <AssociationConnector Association="MatesupModel.FK__ChatRoomM__ChatR__6CD828CA" />
+        <EntityTypeShape EntityType="MatesupModel.MegaPhoneMaster" Width="1.5" PointX="18.125" PointY="13.625" />
+        <AssociationConnector Association="MatesupModel.FK__MegaPhone__ChatR__28B808A7" />
+        <AssociationConnector Association="MatesupModel.FK__MegaPhone__NewCh__2B947552" />
+        <AssociationConnector Association="MatesupModel.FK__MegaPhone__UserI__29AC2CE0" />
+        <EntityTypeShape EntityType="MatesupModel.FollowersMaster" Width="1.5" PointX="9.75" PointY="10" />
+        <AssociationConnector Association="MatesupModel.FK__Followers__Follo__3BCADD1B" />
+        <AssociationConnector Association="MatesupModel.FK__Followers__UserI__3AD6B8E2" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

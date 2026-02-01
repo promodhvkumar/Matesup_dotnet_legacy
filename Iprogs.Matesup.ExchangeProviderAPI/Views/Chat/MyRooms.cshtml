@@ -1,0 +1,113 @@
+﻿
+@{
+    ViewBag.Title = "My Rooms";
+}
+
+<div class="row" ng-controller="MyRoomsController" ng-init="Initialize();">
+    <div class="col-12">
+        <h2 class="text-center">My Arenas</h2>
+    </div>
+    <div class="rounded m-1">
+        <span class="btn btn-round btn-sm"
+              ng-class="showmyarenas ? 'btn-primary' : 'btn-outline-primary'"
+              ng-click="showMyArenasBox();">
+            <span class="fa fa-user"></span>  My Arenas
+        </span>
+        <span class="btn btn-round btn-sm"
+              ng-class="showpublicarenas ? 'btn-primary': 'btn-outline-primary'"
+              ng-click="showPublicArenassBox();">
+            <span class="fa fa-group"></span>  Public Arenas
+        </span>
+        <span class="btn btn-round btn-sm"
+              ng-class="showtrendingarenas ? 'btn-primary': 'btn-outline-primary'"
+              ng-click="showTrendingArenas();">
+            <span class="fa fa-fire"></span>  Trending Arenas
+        </span>
+    </div>
+    <div class="col-12 p-1" ng-show="showmyarenas">
+        <div class="border rounded border-light p-1 user-list">
+            <div>
+                <p class="text-center">
+                    <button class="btn btn-primary btn-sm" ng-click="OpenNewRoomModal();">
+                        <span class="fa fa-plus-square"></span>
+                        New Arena
+                    </button>
+                </p>
+            </div>
+            <h4 class="text-center font-weight-bolder">
+                Owned Arenas
+                <span class="fa fa-refresh" ng-click="GetMyOwnRoomsList();"></span>
+            </h4>
+            <div ng-repeat="room in MyOwnRoomsList" ng-click="SelectRoom(room);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span title="{{room.Description}}">
+                    <span class="fa fa-building"></span>
+                    <span class="fa fa-lock" ng-show="room.PasswordProtected" title="Password Protected"></span>
+                    {{room.ChatRoomName}}
+                    <span class="badge badge-info float-right" title="Active/ Total Users">{{room.ActiveUsers}}/{{room.TotalUsers}}</span>
+                </span>
+            </div>
+            <div ng-show="MyOwnRoomsList.length === 0">
+                <p class="text-center">
+                    <button class="btn btn-link btn-primary btn-sm text-center">
+                        No Arenas...
+                    </button>
+                </p>
+            </div>
+            <h4 class="text-center font-weight-bolder">
+                Joined Arenas
+                <span class="fa fa-refresh" ng-click="GetMyJoinedRoomsList();"></span>
+            </h4>
+            <div ng-repeat="room in MyJoinedRoomsList" ng-click="SelectRoom(room);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span title="{{room.Description}}">
+                    <span class="fa fa-building"></span>
+                    <span class="fa fa-lock" ng-show="room.PasswordProtected" title="Password Protected"></span>
+                    {{room.ChatRoomName}}
+                    <span class="badge badge-info float-right" title="Active/ Total Users">{{room.ActiveUsers}}/{{room.TotalUsers}}</span>
+                </span>
+            </div>
+            <div ng-show="MyJoinedRoomsList.length === 0">
+                <p class="text-center">
+                    <button class="btn btn-link btn-primary btn-sm text-center">
+                        No Arenas...
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-1" ng-show="showpublicarenas">
+        <div class="border rounded border-light p-1 user-list">
+            <h4 class="text-center font-weight-bolder">
+                Public Arenas
+                <span class="fa fa-refresh" ng-click="GetPublicRoomsList();"></span>
+            </h4>
+            <div ng-repeat="room in PublicRoomsList" ng-click="SelectRoom(room);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span title="{{room.Description}}">
+                    <span class="fa fa-building"></span>
+                    <span class="fa fa-lock" ng-show="room.PasswordProtected" title="Password Protected"></span>
+                    {{room.ChatRoomName}}
+                    <span class="badge badge-info float-right" title="Active/ Total Users">{{room.ActiveUsers}}/{{room.TotalUsers}}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-1" ng-show="showtrendingarenas">
+        <div class="border rounded border-light p-1 user-list">
+            <h4 class="text-center font-weight-bolder">
+                Trending Arenas
+                <span class="fa fa-refresh" ng-click="GetTrendingRoomsList();"></span>
+            </h4>
+            <div ng-repeat="room in TrendingRoomsList" ng-click="SelectRoom(room);"
+                 class="p-2 border-bottom border-top rounded user-list-hover">
+                <span title="{{room.Description}}">
+                    <span class="fa fa-building"></span>
+                    <span class="fa fa-lock" ng-show="room.PasswordProtected" title="Password Protected"></span>
+                    {{room.ChatRoomName}}
+                    <span class="badge badge-info float-right" title="Active/ Total Users">{{room.ActiveUsers}}/{{room.TotalUsers}}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>

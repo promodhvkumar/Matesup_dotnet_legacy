@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/Iprogs.Matesup.ExchangeProviderAPI/bin
+/Iprogs.Matesup.ExchangeProviderAPI/obj
+/Iprogs.Matesup.Models/bin
+/Iprogs.Matesup.Models/obj
+/.vs/IPROGS.MATESUP
